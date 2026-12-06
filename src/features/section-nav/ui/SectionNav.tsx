@@ -17,8 +17,8 @@ export interface SectionNavProps {
   basePath?: string
   /** 가로(헤더) 또는 세로(목차) 배치 */
   orientation?: 'horizontal' | 'vertical'
-  /** 링크를 눌렀을 때 호출되는 콜백 (모바일 메뉴 닫기 등) */
-  onNavigate?: () => void
+  /** 링크를 눌렀을 때 대상 섹션 ID와 함께 호출된다. */
+  onNavigate?: (sectionId: string) => void
 }
 
 /**
@@ -44,7 +44,7 @@ export function SectionNav({
               <Link
                 href={`${basePath}#${item.id}`}
                 aria-current={isActive ? 'location' : undefined}
-                onClick={onNavigate}
+                onClick={onNavigate ? () => onNavigate(item.id) : undefined}
                 className={cn(
                   'inline-flex min-h-11 cursor-pointer items-center rounded-lg px-3 py-2 text-sm leading-snug font-medium transition-colors duration-200',
                   orientation === 'vertical' && 'w-full',
