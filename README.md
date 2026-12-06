@@ -30,6 +30,13 @@ npm run lint && npm run typecheck
 - 정적 호스팅이라 `next.config.ts`의 보안 헤더(`X-Frame-Options` 등)는 Pages에서 적용되지 않습니다. 일반 빌드(`npm run build && npm run start`)에서는 그대로 적용됩니다.
 - 로컬에서 같은 결과를 보려면 `STATIC_EXPORT=true npm run build` 후 `out/`을 정적 서버로 열면 됩니다. 저장소 이름 경로로 확인하려면 `NEXT_PUBLIC_BASE_PATH=/bsy-2026-portfolio`도 함께 지정합니다.
 
+### 프로젝트 조회 분석
+
+1. GA4에서 웹 데이터 스트림을 만들고 `G-`로 시작하는 측정 ID를 복사합니다.
+2. GitHub 저장소의 **Settings → Secrets and variables → Actions → Variables**에 `NEXT_PUBLIC_GA_MEASUREMENT_ID`로 등록한 뒤 Pages 배포를 다시 실행합니다. 변수가 비어 있으면 분석 태그를 로드하지 않습니다.
+3. GA4 웹 데이터 스트림의 **향상된 측정 → 페이지 조회** 고급 설정에서 브라우저 기록 변경에 따른 페이지 조회를 켭니다. 이 설정으로 홈에서 프로젝트 상세로 이동할 때도 조회가 집계됩니다. 페이지 조회만 필요하면 스크롤, 이탈 클릭 등 다른 향상된 측정 항목은 끕니다.
+4. 배포 사이트에서 홈과 상세 페이지를 연 뒤 GA4 **실시간** 보고서에서 수집을 확인합니다. 이후 **페이지 및 화면** 보고서에서 `/projects/`가 포함된 페이지 경로를 보면 프로젝트별 조회수와 활성 사용자 수를 비교할 수 있습니다.
+
 ## 폴더 구조 (Feature-Sliced Design)
 
 Next.js의 `app/`은 라우팅만 담당하고, FSD 레이어는 `src/` 아래에 둡니다.

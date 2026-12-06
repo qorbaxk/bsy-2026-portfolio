@@ -7,6 +7,7 @@ import '@fontsource-variable/syne/wght.css'
 import '../styles/globals.css'
 import { THEME_INIT_SCRIPT } from '@/features/theme-toggle'
 import { SkipLink } from '@/shared/ui'
+import { GoogleAnalytics } from './GoogleAnalytics'
 
 /**
  * Paperlogy(제목용, SIL OFL 1.1). 사이트에서 쓰는 글자와 KS X 1001 한글만 남긴 서브셋이다.
@@ -38,6 +39,7 @@ export function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <SkipLink />
         {children}
+        <GoogleAnalytics />
       </body>
     </html>
   )
