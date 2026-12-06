@@ -1,7 +1,7 @@
-import { SectionNav } from '@/features/section-nav'
 import type { Project } from '@/entities/project'
 import type { NavItem } from '@/shared/types/navigation'
 import { OVERVIEW_SECTION_ID } from './CaseStudyOverview'
+import { CaseStudyTocNav } from './CaseStudyTocNav'
 
 /**
  * @alias 케이스 스터디 목차
@@ -19,7 +19,7 @@ export function CaseStudyToc({ project }: { project: Project }) {
   return (
     <div>
       <p className="mb-2 px-3 label">목차</p>
-      <SectionNav items={items} ariaLabel={`${project.shortTitle} 목차`} orientation="vertical" basePath="" />
+      <CaseStudyTocNav items={items} ariaLabel={`${project.shortTitle} 목차`} projectSlug={project.slug} />
     </div>
   )
 }
